@@ -5,10 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Магазин мебели</title>
     <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <!-- Основные стили -->
     <link rel="stylesheet" href="styles/style.css">
+    <!-- Мобильные стили -->
+    <link rel="stylesheet" href="styles/mobile.css" media="screen and (max-width: 810px)">
 </head>
 <body class="page">
     <header class="header">
+
+        <!-- Бургер-кнопка для мобильных устройств -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
+            <span class="menu-toggle__line"></span>
+            <span class="menu-toggle__line"></span>
+            <span class="menu-toggle__line"></span>
+        </button>
+
         <div class="header__icons">
             <img class="header__search" src="assets/icons/Search.png" alt="Иконка поиска">
             <img class="header__logo" src="logo.png" alt="Логотип">
@@ -17,9 +28,11 @@
                 <img class="header__profile" src="assets/icons/User--avatar.png" alt="Иконка профиля">
             </div>
         </div>
-        <nav class="header__nav nav">
+
+        <!-- Основная навигация -->
+        <nav class="header__nav nav" id="mainNav">
             <ul class="nav__list">
-                <li class="nav__item nav__item--active"><a class="nav__link">Цветочные горшки</a></li>
+                <li class="nav__item"><a class="nav__link">Цветочные горшки</a></li>
                 <li class="nav__item"><a class="nav__link">Керамика</a></li>
                 <li class="nav__item"><a class="nav__link">Столы</a></li>
                 <li class="nav__item"><a class="nav__link">Стулья</a></li>
@@ -30,6 +43,7 @@
         </nav>
     </header>
 
+    <!-- Контент страницы -->
     <main class="main">
         <section class="card-section card-section--dark">
             <div class="card-section__text-container">
@@ -137,7 +151,7 @@
     <footer class="footer">
         <div class="footer__upper">
             <ul class="footer__list">
-                <li class="footer__list-title"><h4>Меню</h4></li>
+                <li class="footer__list-title"><h3>Меню</h3></li>
                 <li class="footer__item"><a class="footer__link">Новые поступления</a></li>
                 <li class="footer__item"><a class="footer__link">Хиты продаж</a></li>
                 <li class="footer__item"><a class="footer__link">Вы недавно смотрели</a></li>
@@ -145,7 +159,7 @@
                 <li class="footer__item"><a class="footer__link">Все товары</a></li>
             </ul>
             <ul class="footer__list">
-                <li class="footer__list-title"><h4>Категории</h4></li>
+                <li class="footer__list-title"><h3>Категории</h3></li>
                 <li class="footer__item"><a class="footer__link">Посуда</a></li>
                 <li class="footer__item"><a class="footer__link">Мебель</a></li>
                 <li class="footer__item"><a class="footer__link">Товары для дома</a></li>
@@ -153,7 +167,7 @@
                 <li class="footer__item"><a class="footer__link">Стулья</a></li>
             </ul>
             <ul class="footer__list">
-                <li class="footer__list-title"><h4>Наша компания</h4></li>
+                <li class="footer__list-title"><h3>Наша компания</h3></li>
                 <li class="footer__item"><a class="footer__link">О нас</a></li>
                 <li class="footer__item"><a class="footer__link">Вакансии</a></li>
                 <li class="footer__item"><a class="footer__link">Связаться с нами</a></li>
@@ -178,5 +192,12 @@
             </div>
         </div>
     </footer>
+
+    <!-- Кнопка "Наверх" -->
+     <button class="scroll-top" id="scrollTop" aria-label="Наверх">
+        ↑
+     </button>
+
+    <script src="scripts/menu.js"></script>
 </body>
 </html>

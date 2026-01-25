@@ -1,5 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
+:root {
+    --primary-color: #452c55;
+    --secondary-color: #f0f0f0;
+    --text-color: #333;
+    --font-family: "Montserrat", sans-serif;
+    --transition: all 0.3s ease;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,7 +15,10 @@
 }
 
 .page {
-    font-family: "Montserrat", sans-serif;
+    font-family: var(--font-family);
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--text-color);
 }
 
 .header {
@@ -43,6 +54,7 @@
     gap: 1rem;
 }
 
+/* Основная навигация */
 .nav__list {
     display: flex;
     justify-content: center;
@@ -51,22 +63,56 @@
     flex-wrap: wrap;
 }
 
-@media (max-width: 390px) {
-    .nav__list {
-        flex-direction: column;
-        align-items: center;
-    }
-}
-
 .nav__link {
     cursor: pointer;
     text-decoration: none;
     padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: var(--transition);
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 17px;
 }
 
-.nav__link:hover {
-    background-color: #f0f0f0;
-    color: #2c5530;
+.nav__link:hover,
+.nav__link.active {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+/* Бургер-кнопка */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    padding: 12px 10px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.menu-toggle__line {
+    width: 100%;
+    height: 3px;
+    background: var(--text-color);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+/* Состояние открытого меню */
+.menu-toggle.active .menu-toggle__line:nth-child(1) {
+    transform: rotate(45deg) translate(6px 6px);
+}
+
+.menu-toggle.active .menu-toggle__line:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active .menu-toggle__line:nth-child(3) {
+    transform: rotate(-45deg) translate(6px -6px);
 }
 
 .main {
@@ -79,12 +125,6 @@
     width: 90%;
     display: flex;
     justify-content: space-between;
-}
-
-@media (max-width: 390px) {
-    .card-section {
-        flex-direction: column-reverse;
-    }
 }
 
 .card-section--dark {
@@ -107,22 +147,9 @@
     width: 90%;
 }
 
-@media (max-width: 390px) {
-    .card-section__text {
-        position: static;
-    }
-}
-
 .card-section__image {
-    /* flex: 1; */
     object-fit: cover;
     max-width: 35%;
-}
-
-@media (max-width: 390px) {
-    .card-section__image {
-        max-width: 100%;
-    }
 }
 
 .features {
@@ -140,13 +167,6 @@
     gap: 4rem;
     width: 100%;
     justify-items: center;
-}
-
-@media (max-width: 390px) {
-    .features__container {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
 }
 
 .feature {
@@ -170,12 +190,6 @@
     width: 100%;
 }
 
-@media (max-width: 390px) {
-    .products__container {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    }
-}
-
 .product-card {
     width: 100%;
 }
@@ -197,12 +211,6 @@
 
 .product-card--wide {
     grid-column: span 2;
-}
-
-@media (max-width: 390px) {
-    .product-card--wide {
-        grid-column: span 1;
-    }
 }
 
 .button {
@@ -300,4 +308,41 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+}
+
+/* Кнопка "Наверх" */
+.scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 56px;
+    height: 56px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scroll-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scroll-top:hover {
+    background: #3a1e38;
+    transform: scale(1.1);
+}
+
+.scroll-top:active {
+    transform: scale(0.95);
 }
